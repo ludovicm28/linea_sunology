@@ -163,7 +163,8 @@ Résultat du **8 décembre 2026** : **17 tests passent** avec Home Assistant
 - [ ] Remplacer l'icône provisoire par une icône définitive.
 - [ ] Rejouer les 17 tests avec le harnais Home Assistant **2026.12**.
 - [ ] Exécuter la validation HACS (action `hacs/action`, catégorie
-      `integration`).
+      `integration`). Le workflow est déjà présent dans
+      `.github/workflows/validate.yml` ; il s'exécutera au premier push.
 - [ ] Décider si la version 0.1.0 de simulation doit être publiée, ou attendre
       la validation des commandes réelles.
 - [ ] Créer le tag et la release GitHub.
