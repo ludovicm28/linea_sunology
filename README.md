@@ -157,20 +157,23 @@ Résultat du **8 décembre 2026** : **17 tests passent** avec Home Assistant
 
 - [x] Créer le dépôt GitHub **public** `ludovicm28/linea_sunology` avec sa
       description.
-- [ ] Ajouter les topics GitHub (`home-assistant`, `hacs`, `integration`,
+- [x] Ajouter les topics GitHub (`home-assistant`, `hacs`, `integration`,
       `sunology`, `battery`, `simulation`).
 - [x] Remplacer les URL provisoires du manifeste et de ce README par l'URL
       réelle.
 - [x] Renseigner `codeowners` avec le compte GitHub du mainteneur.
-- [ ] Vérifier que GitHub détecte bien la licence **MIT** après le premier push.
+- [x] Vérifier que GitHub détecte bien la licence **MIT**.
 - [ ] Remplacer l'icône provisoire par une icône définitive.
 - [ ] Rejouer les 17 tests avec le harnais Home Assistant **2026.12**.
-- [ ] Exécuter la validation HACS (action `hacs/action`, catégorie
-      `integration`). Le workflow est déjà présent dans
-      `.github/workflows/validate.yml` ; il s'exécute au push.
+- [x] Exécuter la validation HACS (action `hacs/action`, catégorie
+      `integration`). Le workflow est présent dans
+      `.github/workflows/validate.yml` et passe **10 contrôles sur 10**.
 - [ ] Décider si la version 0.1.0 de simulation doit être publiée, ou attendre
       la validation des commandes réelles.
 - [ ] Créer le tag et la release GitHub.
+
+Seul avertissement restant : le manifeste n'a pas de `categories` ; il est non
+bloquant pour une installation via un dépôt HACS personnalisé.
 
 ## Architecture
 
