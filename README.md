@@ -9,8 +9,10 @@ l'intégration officielle Sunology.
 > production. Elle ne contient aucun appel réseau, aucune commande constructeur
 > et aucun identifiant. Le mode réel est refusé par construction.
 >
-> La publication HACS reste **bloquée** tant que les métadonnées `TODO` du
-> manifeste et la checklist « Avant publication » ne sont pas traitées.
+> Le dépôt public est
+> [ludovicm28/linea_sunology](https://github.com/ludovicm28/linea_sunology).
+> La validation HACS, la publication d'une release et le test d'installation
+> restent à effectuer.
 
 ## Objectif
 
@@ -48,8 +50,8 @@ LINEA, ni à une batterie, ni au cloud.
 
 ### Via HACS / Marketplace
 
-1. Ajouter ce dépôt comme **dépôt personnalisé**, catégorie **Intégration**.
-   L'URL publique reste à définir : voir « Avant publication ».
+1. Ajouter ce dépôt comme **dépôt personnalisé**, catégorie **Intégration** :
+   `https://github.com/ludovicm28/linea_sunology`.
 2. Installer **LINEA Sunology**.
 3. Redémarrer Home Assistant.
 4. Aller dans **Paramètres → Appareils et services → Ajouter une intégration**,
@@ -148,23 +150,24 @@ Résultat du **8 décembre 2026** : **17 tests passent** avec Home Assistant
   contournement du self-pipe asyncio ; la validation de référence devra être
   refaite sous Linux.
 - L'icône `brand/icon.png` est **provisoire**.
-- Les URL `documentation` et `issue_tracker` du manifeste sont des marqueurs
-  `TODO` : elles ne pointent vers aucun dépôt réel.
+- Aucune release ni aucun tag n'est encore publié : l'installation se fait via
+  un dépôt HACS personnalisé.
 
-## Avant publication
+## Publication HACS
 
-- [ ] Créer un dépôt GitHub **public** avec une description et des topics
-      (`home-assistant`, `hacs`, `integration`, `sunology`, `battery`).
-- [ ] Remplacer `https://github.com/TODO/linea_sunology` dans
-      `custom_components/linea_sunology/manifest.json` et dans ce README par
-      l'URL réelle.
-- [ ] Renseigner `codeowners` avec le compte GitHub du mainteneur.
-- [ ] Vérifier que GitHub détecte bien la licence **MIT**.
+- [x] Créer le dépôt GitHub **public** `ludovicm28/linea_sunology` avec sa
+      description.
+- [ ] Ajouter les topics GitHub (`home-assistant`, `hacs`, `integration`,
+      `sunology`, `battery`, `simulation`).
+- [x] Remplacer les URL provisoires du manifeste et de ce README par l'URL
+      réelle.
+- [x] Renseigner `codeowners` avec le compte GitHub du mainteneur.
+- [ ] Vérifier que GitHub détecte bien la licence **MIT** après le premier push.
 - [ ] Remplacer l'icône provisoire par une icône définitive.
 - [ ] Rejouer les 17 tests avec le harnais Home Assistant **2026.12**.
 - [ ] Exécuter la validation HACS (action `hacs/action`, catégorie
       `integration`). Le workflow est déjà présent dans
-      `.github/workflows/validate.yml` ; il s'exécutera au premier push.
+      `.github/workflows/validate.yml` ; il s'exécute au push.
 - [ ] Décider si la version 0.1.0 de simulation doit être publiée, ou attendre
       la validation des commandes réelles.
 - [ ] Créer le tag et la release GitHub.
