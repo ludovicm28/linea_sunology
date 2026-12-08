@@ -1,0 +1,14 @@
+{
+  "domain": "linea_sunology",
+  "name": "LINEA Sunology",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/TODO/linea_sunology#readme",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/TODO/linea_sunology/issues",
+  "loggers": ["linea_sunology"],
+  "requirements": [],
+  "version": "0.1.0"
+}

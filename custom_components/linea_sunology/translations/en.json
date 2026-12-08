@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "LINEA Sunology",
+        "description": "Phase 1: simulation only. No real command will be sent to a battery or a STREAM.",
+        "data": {
+          "simulation": "Simulation mode",
+          "scan_interval": "Refresh interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "simulation_required": "Real mode is not allowed in Phase 1."
+    },
+    "abort": {
+      "already_configured": "LINEA Sunology is already configured."
+    }
+  }
+}

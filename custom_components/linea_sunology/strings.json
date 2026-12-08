@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "LINEA Sunology",
+        "description": "Phase 1 : seule la simulation est autorisée. Aucune commande réelle ne sera envoyée à une batterie ou à un STREAM.",
+        "data": {
+          "simulation": "Mode simulation",
+          "scan_interval": "Intervalle de rafraîchissement (secondes)"
+        }
+      }
+    },
+    "error": {
+      "simulation_required": "Le mode réel n'est pas autorisé en Phase 1."
+    },
+    "abort": {
+      "already_configured": "LINEA Sunology est déjà configuré."
+    }
+  }
+}

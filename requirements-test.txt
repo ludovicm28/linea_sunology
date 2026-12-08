@@ -1,0 +1,5 @@
+# Harnais de test Home Assistant, à installer dans un venv Python 3.14 séparé.
+# Cette version épingle Home Assistant 2026.10.4, dernière version publiée du
+# harnais au 8 décembre 2026. La production LINEA utilise 2026.12.0 : rejouer
+# ces tests avec le harnais 2026.12 dès qu'il sera publié.
+pytest-homeassistant-custom-component==0.13.375
