@@ -5,6 +5,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag à publier (ex. v0.2.0)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -15,12 +21,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Checkout du tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+
       - name: Créer la release depuis le tag
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --title "LINEA Sunology ${GITHUB_REF_NAME}" \
+          gh release create "$TAG" \
+            --title "LINEA Sunology $TAG" \
             --notes-from-tag \
             --verify-tag
