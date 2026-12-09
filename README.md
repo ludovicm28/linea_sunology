@@ -4,7 +4,7 @@ Intégration Home Assistant personnalisée pour orchestrer les batteries
 **Sunology STOREY** et les **STREAM Connect/Meter**, sans remplacer ni copier
 l'intégration officielle Sunology.
 
-> **Statut : version 0.2.0, simulation et lecture seule.**
+> **Statut : version 0.2.0 publiée, simulation et lecture seule.**
 > Le mode lecture seule lit uniquement les entités déjà publiées par
 > l'intégration officielle Sunology dans Home Assistant. Il n'ouvre aucune
 > connexion réseau, n'écrit aucune valeur et n'envoie aucune commande.
@@ -12,8 +12,11 @@ l'intégration officielle Sunology.
 >
 > Le dépôt public est
 > [ludovicm28/linea_sunology](https://github.com/ludovicm28/linea_sunology).
-> La validation HACS, la publication d'une release et le test d'installation
-> restent à effectuer.
+> La release **0.2.0** est disponible dans les
+> [releases GitHub](https://github.com/ludovicm28/linea_sunology/releases).
+> La validation HACS passe **10 contrôles sur 10**. L'installation via le
+> Marketplace a été testée en VM isolée ; la mise à jour vers 0.2.0 reste à
+> vérifier.
 
 ## Objectif
 
@@ -189,8 +192,8 @@ encore publié ; les tests devront être rejoués dès sa sortie.
 - Les tests Windows utilisent des stubs `fcntl` / `resource` ; la validation de
   référence se fait sous Linux via la CI.
 - L'icône `brand/icon.png` est **provisoire**.
-- Aucune release ni aucun tag n'est encore publié : l'installation se fait via
-  un dépôt HACS personnalisé.
+- La release 0.2.0 est publiée ; la mise à jour d'une installation existante
+  via le Marketplace reste à tester.
 
 ## Publication HACS
 
@@ -207,8 +210,9 @@ encore publié ; les tests devront être rejoués dès sa sortie.
 - [x] Exécuter la validation HACS (action `hacs/action`, catégorie
       `integration`). Le workflow est présent dans
       `.github/workflows/validate.yml` et passe **10 contrôles sur 10**.
-- [ ] Décider si la version 0.2.0 doit être publiée.
-- [ ] Créer le tag et la release GitHub.
+- [x] Publier la version 0.2.0.
+- [x] Créer le tag `v0.2.0` et la release GitHub.
+- [ ] Vérifier la mise à jour vers 0.2.0 via le Marketplace dans la VM isolée.
 
 Seul avertissement restant : le manifeste n'a pas de `categories` ; il est non
 bloquant pour une installation via un dépôt HACS personnalisé.
