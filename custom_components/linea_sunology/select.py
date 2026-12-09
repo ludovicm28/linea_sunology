@@ -1,4 +1,4 @@
-"""Sélecteur de simulation : mode de travail Storey."""
+"""Sélecteur mode de travail : simulation ou reflet non modifiable en lecture seule."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import STOREY_WORKING_MODES
+from .const import READ_ONLY_ERROR, STOREY_WORKING_MODES
 from .core import InvalidSimulationCommand
 from .entity import LineaSunologyEntity
 from .runtime import LineaSunologyRuntimeData
@@ -25,22 +25,24 @@ async def async_setup_entry(
 
 
 class StoreyWorkingModeSelect(LineaSunologyEntity, SelectEntity):
-    """Mode de travail simulé, limité aux valeurs officielles connues."""
+    """Mode de travail simulé ou reflet du mode réel, non modifiable en réel."""
 
-    _attr_name = "Mode de travail (simulation)"
     _attr_options = list(STOREY_WORKING_MODES)
 
     def __init__(self, coordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator, entry)
+        self._attr_name = self.mode_name("Mode de travail")
         self._attr_unique_id = f"{entry.entry_id}_storey_working_mode"
 
     @property
-    def current_option(self) -> str:
-        """Retourne le mode simulé courant."""
+    def current_option(self) -> str | None:
+        """Retourne le mode simulé ou réel courant."""
         return self.coordinator.data.battery.working_mode
 
     async def async_select_option(self, option: str) -> None:
-        """Modifie uniquement l'état local de simulation."""
+        """Modifie l'état local en simulation ; refuse toute écriture en réel."""
+        if self.coordinator.backend.read_only:
+            raise ServiceValidationError(READ_ONLY_ERROR)
         try:
             await self.hass.async_add_executor_job(
                 self.coordinator.backend.set_working_mode,

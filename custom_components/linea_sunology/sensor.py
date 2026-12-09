@@ -1,4 +1,4 @@
-"""Capteurs de simulation LINEA Sunology."""
+"""Capteurs de simulation ou de lecture seule LINEA Sunology."""
 
 from __future__ import annotations
 
@@ -30,13 +30,13 @@ from .runtime import LineaSunologyRuntimeData
 class LineaSensorDescription(SensorEntityDescription):
     """Description d'un capteur avec sa fonction de lecture."""
 
-    value_fn: Callable[[LineaSnapshot], float | int | str]
+    value_fn: Callable[[LineaSnapshot], float | int | str | None]
 
 
 SENSORS: tuple[LineaSensorDescription, ...] = (
     LineaSensorDescription(
         key="battery_soc",
-        name="SoC batterie (simulation)",
+        name="SoC batterie",
         device_class=SensorDeviceClass.BATTERY,
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -44,13 +44,13 @@ SENSORS: tuple[LineaSensorDescription, ...] = (
     ),
     LineaSensorDescription(
         key="battery_status",
-        name="Statut batterie (simulation)",
+        name="Statut batterie",
         icon="mdi:battery-heart-variant",
         value_fn=lambda data: data.battery.status,
     ),
     LineaSensorDescription(
         key="stream_pv_power",
-        name="Puissance PV STREAM (simulation)",
+        name="Puissance PV STREAM",
         device_class=SensorDeviceClass.POWER,
         native_unit_of_measurement=UnitOfPower.WATT,
         state_class=SensorStateClass.MEASUREMENT,
@@ -58,7 +58,7 @@ SENSORS: tuple[LineaSensorDescription, ...] = (
     ),
     LineaSensorDescription(
         key="stream_grid_power",
-        name="Puissance réseau STREAM (simulation)",
+        name="Puissance réseau STREAM",
         device_class=SensorDeviceClass.POWER,
         native_unit_of_measurement=UnitOfPower.WATT,
         state_class=SensorStateClass.MEASUREMENT,
@@ -66,7 +66,7 @@ SENSORS: tuple[LineaSensorDescription, ...] = (
     ),
     LineaSensorDescription(
         key="stream_import_energy",
-        name="Énergie importée STREAM (simulation)",
+        name="Énergie importée STREAM",
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         state_class=SensorStateClass.TOTAL_INCREASING,
@@ -74,7 +74,7 @@ SENSORS: tuple[LineaSensorDescription, ...] = (
     ),
     LineaSensorDescription(
         key="stream_export_energy",
-        name="Énergie exportée STREAM (simulation)",
+        name="Énergie exportée STREAM",
         device_class=SensorDeviceClass.ENERGY,
         native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
         state_class=SensorStateClass.TOTAL_INCREASING,
@@ -82,10 +82,10 @@ SENSORS: tuple[LineaSensorDescription, ...] = (
     ),
     LineaSensorDescription(
         key="simulation",
-        name="Mode simulation",
+        name="Mode de fonctionnement",
         icon="mdi:test-tube",
         entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda data: "oui" if data.simulation else "non",
+        value_fn=lambda data: "simulation" if data.simulation else "lecture seule",
     ),
 )
 
@@ -104,7 +104,7 @@ async def async_setup_entry(
 
 
 class LineaSunologySensor(LineaSunologyEntity, SensorEntity):
-    """Capteur en lecture seule alimenté par le backend simulé."""
+    """Capteur en lecture seule alimenté par la simulation ou les états Sunology."""
 
     def __init__(
         self,
@@ -115,9 +115,15 @@ class LineaSunologySensor(LineaSunologyEntity, SensorEntity):
         super().__init__(coordinator, entry)
         self._description = description
         self.entity_description = description
+        self._attr_name = self.mode_name(description.name)
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"
 
     @property
-    def native_value(self) -> float | int | str:
-        """Retourne la valeur simulée."""
+    def available(self) -> bool:
+        """Un capteur sans valeur exploitable est indisponible."""
+        return super().available and self.native_value is not None
+
+    @property
+    def native_value(self) -> float | int | str | None:
+        """Retourne la valeur simulée ou lue en lecture seule."""
         return self._description.value_fn(self.coordinator.data)

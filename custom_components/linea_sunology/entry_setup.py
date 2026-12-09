@@ -11,17 +11,25 @@ from homeassistant.exceptions import ConfigEntryNotReady
 
 from .const import (
     CONF_SCAN_INTERVAL,
-    CONF_SIMULATION,
+    CONF_SOURCES,
     DEFAULT_SCAN_INTERVAL,
-    DEFAULT_SIMULATION,
     DOMAIN,
     MAX_SCAN_INTERVAL,
     MIN_SCAN_INTERVAL,
+    MODE_READ_ONLY,
     PLATFORMS,
+    SOURCE_KEYS,
 )
 from .coordinator import LineaSunologyCoordinator
-from .core import RealModeNotAuthorized, create_backend
+from .core import (
+    LineaBackend,
+    RealModeNotAuthorized,
+    SimulationBackend,
+    resolve_mode,
+)
+from .readonly import ReadOnlyBackend
 from .runtime import LineaSunologyRuntimeData
+from .sources import build_state_reader
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -38,18 +46,36 @@ def _get_scan_interval(entry: ConfigEntry) -> int:
     return max(MIN_SCAN_INTERVAL, min(MAX_SCAN_INTERVAL, value))
 
 
+def _get_sources(entry: ConfigEntry) -> dict[str, str]:
+    raw = entry.options.get(CONF_SOURCES, entry.data.get(CONF_SOURCES, {}))
+    if not isinstance(raw, dict):
+        return {}
+    return {
+        key: value
+        for key, value in raw.items()
+        if key in SOURCE_KEYS and isinstance(value, str) and value
+    }
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Configure l'entrée en mode simulation."""
-    simulation = bool(
-        entry.options.get(
-            CONF_SIMULATION,
-            entry.data.get(CONF_SIMULATION, DEFAULT_SIMULATION),
-        )
-    )
+    """Configure l'entrée en simulation ou en lecture seule."""
     try:
-        backend = create_backend(simulation)
+        mode = resolve_mode(dict(entry.data), dict(entry.options))
     except RealModeNotAuthorized as err:
         raise ConfigEntryNotReady(str(err)) from err
+
+    backend: LineaBackend
+    if mode == MODE_READ_ONLY:
+        sources = _get_sources(entry)
+        missing = [key for key in SOURCE_KEYS if key not in sources]
+        if missing:
+            _LOGGER.warning(
+                "LINEA Sunology en lecture seule sans source pour : %s",
+                ", ".join(missing),
+            )
+        backend = ReadOnlyBackend(build_state_reader(hass), sources)
+    else:
+        backend = SimulationBackend()
 
     coordinator = LineaSunologyCoordinator(
         hass,
@@ -62,6 +88,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.runtime_data = LineaSunologyRuntimeData(
         coordinator=coordinator,
         backend=backend,
+        mode=mode,
     )
 
     platforms = [Platform(platform) for platform in PLATFORMS]
@@ -69,7 +96,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(entry.add_update_listener(async_reload_entry))
 
     _LOGGER.info(
-        "LINEA Sunology démarré en simulation (entry=%s, intervalle=%ss)",
+        "LINEA Sunology démarré en mode %s (entry=%s, intervalle=%ss)",
+        mode,
         entry.entry_id,
         _get_scan_interval(entry),
     )

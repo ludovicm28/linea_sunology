@@ -24,12 +24,26 @@ class LineaSunologyEntity(CoordinatorEntity[LineaSunologyCoordinator]):
         self._entry = entry
 
     @property
+    def simulation(self) -> bool:
+        """Indique si l'entrée courante est en simulation."""
+        return bool(self.coordinator.data and self.coordinator.data.simulation)
+
+    def mode_name(self, base: str) -> str:
+        """Ajoute le suffixe « simulation » uniquement dans ce mode."""
+        return f"{base} (simulation)" if self.simulation else base
+
+    @property
     def device_info(self) -> DeviceInfo:
-        """Décrit l'appareil logique de simulation."""
+        """Décrit l'appareil logique et son mode de fonctionnement."""
+        model = (
+            "Orchestration Sunology (simulation)"
+            if self.simulation
+            else "Orchestration Sunology (lecture seule)"
+        )
         return DeviceInfo(
             identifiers={(DOMAIN, self._entry.entry_id)},
             name="LINEA Sunology",
             manufacturer="LINEA",
-            model="Orchestration Sunology (simulation)",
+            model=model,
             sw_version=VERSION,
         )

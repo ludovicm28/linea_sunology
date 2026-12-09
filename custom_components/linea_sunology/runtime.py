@@ -5,12 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from .coordinator import LineaSunologyCoordinator
-from .core import SimulationBackend
+from .core import LineaBackend
 
 
 @dataclass(slots=True)
 class LineaSunologyRuntimeData:
-    """Coordinateur et backend associés à une entrée configurée."""
+    """Coordinateur, backend et mode associés à une entrée configurée."""
 
     coordinator: LineaSunologyCoordinator
-    backend: SimulationBackend
+    backend: LineaBackend
+    mode: str

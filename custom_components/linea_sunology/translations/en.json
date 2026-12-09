@@ -3,18 +3,61 @@
     "step": {
       "user": {
         "title": "LINEA Sunology",
-        "description": "Phase 1: simulation only. No real command will be sent to a battery or a STREAM.",
+        "description": "Simulation: local fictional values. Read-only: reads existing Sunology entities, with no command and no write.",
         "data": {
-          "simulation": "Simulation mode",
+          "mode": "Mode",
           "scan_interval": "Refresh interval (seconds)"
+        }
+      },
+      "sources": {
+        "title": "Sunology sources",
+        "description": "Select the eight existing Sunology entities to read. No command will be sent.",
+        "data": {
+          "battery_soc": "Battery SoC (Storey Master)",
+          "battery_status": "Battery status",
+          "min_soc": "Minimum SoC (Sunology number)",
+          "working_mode": "Working mode (Sunology select)",
+          "pv_power": "P2 / PV power",
+          "grid_power": "P3 / grid power",
+          "import_energy": "Total imported energy",
+          "export_energy": "Total exported energy"
         }
       }
     },
     "error": {
-      "simulation_required": "Real mode is not allowed in Phase 1."
+      "invalid_source": "One or more entities are missing or have the wrong domain."
     },
     "abort": {
       "already_configured": "LINEA Sunology is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "LINEA Sunology",
+        "description": "Change the mode or interval. Read-only never modifies the battery.",
+        "data": {
+          "mode": "Mode",
+          "scan_interval": "Refresh interval (seconds)"
+        }
+      },
+      "sources": {
+        "title": "Sunology sources",
+        "description": "Select the eight existing Sunology entities to read. No command will be sent.",
+        "data": {
+          "battery_soc": "Battery SoC (Storey Master)",
+          "battery_status": "Battery status",
+          "min_soc": "Minimum SoC (Sunology number)",
+          "working_mode": "Working mode (Sunology select)",
+          "pv_power": "P2 / PV power",
+          "grid_power": "P3 / grid power",
+          "import_energy": "Total imported energy",
+          "export_energy": "Total exported energy"
+        }
+      }
+    },
+    "error": {
+      "invalid_source": "One or more entities are missing or have the wrong domain."
     }
   }
 }

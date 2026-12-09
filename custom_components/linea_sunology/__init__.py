@@ -1,7 +1,8 @@
 """Intégration LINEA Sunology.
 
-Phase 1 : simulation uniquement. Les imports Home Assistant sont différés dans
-setup.py pour que core.py et ses tests restent utilisables sans Home Assistant.
+Version 0.2.0 : simulation ou lecture seule des entités Sunology existantes.
+Aucun pilotage réel. Les imports Home Assistant sont différés dans entry_setup.py
+pour que core.py et readonly.py restent testables sans Home Assistant.
 """
 
 from __future__ import annotations

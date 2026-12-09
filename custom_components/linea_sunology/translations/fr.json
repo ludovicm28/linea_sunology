@@ -3,18 +3,61 @@
     "step": {
       "user": {
         "title": "LINEA Sunology",
-        "description": "Phase 1 : seule la simulation est autorisée. Aucune commande réelle ne sera envoyée à une batterie ou à un STREAM.",
+        "description": "Simulation : valeurs fictives locales. Lecture seule : lit les entités Sunology existantes, sans aucune commande ni écriture.",
         "data": {
-          "simulation": "Mode simulation",
+          "mode": "Mode",
           "scan_interval": "Intervalle de rafraîchissement (secondes)"
+        }
+      },
+      "sources": {
+        "title": "Sources Sunology",
+        "description": "Sélectionnez les huit entités Sunology existantes à lire. Aucune commande ne sera envoyée.",
+        "data": {
+          "battery_soc": "SoC batterie (Storey Master)",
+          "battery_status": "Statut batterie",
+          "min_soc": "SoC minimum (nombre Sunology)",
+          "working_mode": "Mode de travail (sélecteur Sunology)",
+          "pv_power": "Puissance P2 / PV",
+          "grid_power": "Puissance P3 / réseau",
+          "import_energy": "Énergie importée totale",
+          "export_energy": "Énergie exportée totale"
         }
       }
     },
     "error": {
-      "simulation_required": "Le mode réel n'est pas autorisé en Phase 1."
+      "invalid_source": "Une ou plusieurs entités sont introuvables ou n'ont pas le domaine attendu."
     },
     "abort": {
       "already_configured": "LINEA Sunology est déjà configuré."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "LINEA Sunology",
+        "description": "Changez le mode ou l'intervalle. La lecture seule ne modifie jamais la batterie.",
+        "data": {
+          "mode": "Mode",
+          "scan_interval": "Intervalle de rafraîchissement (secondes)"
+        }
+      },
+      "sources": {
+        "title": "Sources Sunology",
+        "description": "Sélectionnez les huit entités Sunology existantes à lire. Aucune commande ne sera envoyée.",
+        "data": {
+          "battery_soc": "SoC batterie (Storey Master)",
+          "battery_status": "Statut batterie",
+          "min_soc": "SoC minimum (nombre Sunology)",
+          "working_mode": "Mode de travail (sélecteur Sunology)",
+          "pv_power": "Puissance P2 / PV",
+          "grid_power": "Puissance P3 / réseau",
+          "import_energy": "Énergie importée totale",
+          "export_energy": "Énergie exportée totale"
+        }
+      }
+    },
+    "error": {
+      "invalid_source": "Une ou plusieurs entités sont introuvables ou n'ont pas le domaine attendu."
     }
   }
 }
